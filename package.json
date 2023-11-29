@@ -1,0 +1,20 @@
+{
+  "name": "msd-blocks",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "wp-scripts build",
+    "start": "wp-scripts start"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@wordpress/scripts": "^26.16.0"
+  },
+  "dependencies": {
+    "@wordpress/api-fetch": "^6.42.0",
+    "@wordpress/data": "^9.16.0"
+  }
+}

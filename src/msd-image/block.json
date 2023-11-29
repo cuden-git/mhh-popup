@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mhh/image",
+	"version": "0.1.0",
+	"title": "Msd Image",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Bespoke image component",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"imgSrc": {
+			"type": "string"
+		},
+		"mediaId": {
+			"type": "integer"
+		}
+	},
+	"parent": ["mhh/popup"],
+	"textdomain": "msd-image",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "title": "Popup survey",
+  "name": "mhh/popup",
+  "version": "0.1.0",
+  "category": "layout",
+  "icon": "format-gallery",
+  "description": "Bespoke image component",
+	"example": {},
+	"supports": {
+		"html": false,
+    "multiple": false
+	},
+  "editorScript": "file:./index.js",
+  "attributes": {
+    "colourScheme": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "array",
+      "default": []
+    },
+    "scrollTrigger": {
+      "type": "number",
+      "default": 0
+    },
+    "postId": {
+      "type": "number"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mhh/form",
+	"version": "0.1.0",
+	"title": "Msd Form",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Form with radio options",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "msd-form",
+	"editorScript": "file:./index.js",
+	"parent": ["mhh/popup"],
+	"attributes": {
+    "formOpts": {
+      "type": "array",
+      "default": []
+    },
+    "formBtnLabel": {
+      "type": "string",
+			"default": ""
+    },
+    "formSubmissionMsg": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}

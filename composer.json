@@ -1,0 +1,17 @@
+{
+    "name": "cumdenis/mhh-popup-survey",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Cumdenis\\MhhPopupSurvey\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "denis",
+            "email": "denis.cummins@msd.com"
+        }
+    ],
+    "require": {}
+}
