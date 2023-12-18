@@ -2,16 +2,20 @@
     "name": "cumdenis/mhh-popup-survey",
     "type": "wordpress-plugin",
     "license": "MIT",
-    "autoload": {
-        "psr-4": {
-            "Cumdenis\\MhhPopupSurvey\\": "src/"
-        }
-    },
     "authors": [
         {
             "name": "denis",
             "email": "denis.cummins@msd.com"
         }
     ],
-    "require": {}
+    "require-dev": {
+        "phpunit/phpunit": "^9.5.23",
+        "inpsyde/php-coding-standards": "^1.0",
+        "vimeo/psalm": "^5.17"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
 }

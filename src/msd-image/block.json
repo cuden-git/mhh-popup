@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"title": "Msd Image",
 	"category": "widgets",
-	"icon": "smiley",
+	"icon": "dashicons-format-image",
 	"description": "Bespoke image component",
 	"example": {},
 	"supports": {

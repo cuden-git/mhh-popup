@@ -128,7 +128,8 @@ $selector: '.popup';
   }
 
   figure {
-    text-align: center;
+    display: flex;
+    justify-content: center;
     margin-bottom: rem(20);
 
     img {

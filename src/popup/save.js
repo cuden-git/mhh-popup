@@ -14,16 +14,16 @@ import { InnerBlocks, useBlockProps } from "@wordpress/block-editor";
  *
  * @return {Element} Element to render.
  */
-  const Save = () => {
-  const blockProps = useBlockProps.save();
+const Save = () => {
+	const blockProps = useBlockProps.save();
 
-  return(
-    <div {...blockProps}>
-      <div class="popup">
-        <InnerBlocks.Content />
-      </div>
-    </div>
-  )
-}
+	return(
+		<div {...blockProps}>
+			<div className="popup">
+				<InnerBlocks.Content />
+			</div>
+		</div>
+	);
+};
 
 export default Save;

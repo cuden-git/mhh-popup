@@ -21,7 +21,7 @@ class Popup {
     // modal veil
     this.modalVeil;
     this.modalShowing = false;
-    this.docBody = document.body;
+    this.docBody = document.documentElement;
     this.cookieName = "msd-popup";
     // Form element
     this.form;
@@ -41,16 +41,6 @@ class Popup {
     this.scrollPc;
     this.checkForCookie();
     this.getData();
-
-    document.addEventListener("mouseleave", () => {
-      this.showModal();
-    });
-
-    window.addEventListener('resize', () => {
-      this.viewportH = window.innerHeight;
-      this.setObserverTargetT();
-      console.log('Resize this.viewportH = ' + this.viewportH);
-    });
   }
 
   // Fetch popup content data
@@ -58,13 +48,12 @@ class Popup {
     fetch(feJsData.restURL + 'msd/v1/popup/' + this.popupId)
       .then((resp) => resp.json())
       .then((response) => {
-        console.log("response", response);
         //once responsce has been received assign to Class properties
         this.data = response;
         this.scrollPc = this.data.attrs.scrollTrigger;
+        this.setEventHandlers();
         //Create the modal markup
         this.createModal();
-        console.log("response.inner = ", this.data.inner);
       });
   }
 
@@ -75,7 +64,7 @@ class Popup {
       popup_id: this.popupId,
       nonce: this.nonce,
     };
-    console.log("send data stringify" + JSON.stringify(body));
+
     fetch(feJsData.restURL + "msd/v1/popup/form-data", {
       method: "POST",
       headers: {
@@ -83,8 +72,17 @@ class Popup {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
-    }).then((response) => {
-      console.log("submit response", response);
+    })
+  }
+
+  setEventHandlers() {
+    document.addEventListener("mouseleave", () => {
+      this.showModal();
+    });
+
+    window.addEventListener('resize', () => {
+      this.viewportH = window.innerHeight;
+      this.setObserverTargetT();
     });
   }
 
@@ -110,7 +108,7 @@ class Popup {
     });
 
     this.form = this.modal.querySelector("form");
-    this.formBtn = this.modal.querySelector(".popup__form-btn");
+    this.formBtn = this.form.querySelector(".popup__form-btn");
     this.nonce = this.modal.querySelector("#msd_popup_nonce").value;
 
     if(this.formBtn) {
@@ -134,11 +132,11 @@ class Popup {
 
     if (this.data) {
       const inner = this.data.inner;
-      console.log("inner = ", inner);
+
       for (let i = 0; i < inner.length; i++) {
         data += inner[i].tag;
 
-        if(inner[i].type === 'msd/form') {
+        if(inner[i].type === 'mhh/form') {
           this.submissionMsg = inner[i].attrs.formSubmissionMsg;
         }
       }
@@ -209,7 +207,7 @@ class Popup {
       return;
     }
 
-    if (!this.modalShowing && this.formClosed === false && this.data.attrs.pages.indexOf(this.pageId.toString()) !== -1 && !this.checkForCookie()) {//If current page ID is a value in the pages array set cookie
+    if (!this.modalShowing && this.formClosed === false && this.data.attrs.pages.indexOf(this.pageId.toString()) !== -1 && !this.checkForCookie()) {
       this.createModalVeil();
       this.docBody.style.overflow = "hidden";
       this.docBody.appendChild(this.modal);
@@ -248,7 +246,6 @@ class Popup {
       const scrollableH = docH - this.viewportH; // total height of document parts outside of viewport vertically
       const observationEleT = this.viewportH + (scrollableH * this.scrollPc);
       this.observationEle.style.top = observationEleT + "px";
-      console.log('observationEleT = ' + observationEleT);
     } 
   }
 
@@ -275,7 +272,6 @@ class Popup {
           this.observationEle.remove();
         }       
       })
-      console.log('iObserver entries = ', entries)
     })
 
     iObserver.observe(this.observationEle);
@@ -296,8 +292,7 @@ class Popup {
       paragraph.innerHTML = this.submissionMsg;
       contentArea.appendChild(paragraph);
     }
-    console.log('this.submissionMsg = ', this.submissionMsg);
-    console.log('removeabbleEles = ', removeableEles);
+
   }
 }
 

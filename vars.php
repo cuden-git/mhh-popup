@@ -8,7 +8,8 @@
  * @global $cpt_name - custom post type name
  */
 
-global $menu_parent, $edit_slug, $all_items, $m_key;
-
-$m_key = 'msd_popup_page_ids';
-$cpt_name = 'popup';
+define( 'POPUP_META_KEY', 'msd_popup_page_ids' );
+define( 'POPUP_BLOCKNAME', 'mhh/popup' );
+define( 'PLUGIN_DIR_PATH', plugin_dir_path(__FILE__) );
+define( 'CPT_NAME', 'popup' );
+define( 'PLUGIN_VERSON', '1.0.0-alpha' );

@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"title": "Msd Form",
 	"category": "widgets",
-	"icon": "smiley",
+	"icon": "dashicons-forms",
 	"description": "Form with radio options",
 	"example": {},
 	"supports": {
